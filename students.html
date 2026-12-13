@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Students | EduResult Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="no-print">
+<nav class="navbar">
+<div class="logo">EduResult Portal</div>
+<ul class="nav-links">
+<li><a href="index.html">About Me</a></li>
+<li><a href="result.html">Check Result</a></li>
+<li><a href="students.html" class="active">All Students</a></li>
+</ul>
+</nav>
+</header>
+<main class="container">
+<section class="card">
+<div class="sheet-header">
+<div>
+<h2>Class Result Summary (2026)</h2>
+<p>Overview of all registered students</p>
+</div>
+<button type="button" onclick="printResult()" class="btn no-print">Print Class Sheet</
+button>
+</div>
+<!-- Filter Controls -->
+<div class="filter-bar no-print">
+<input type="text" id="filterInput" placeholder="Check by Roll No, Name, or Class..." />
+<select id="statusFilter" aria-label="Filter by Status">
+<option value="ALL">All Statuses</option>
+<option value="PASS">Pass Only</option>
+<option value="FAIL">Fail Only</option>
+</select>
+</div>
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>Roll No</th>
+<th>Student Name</th>
+<th>Class</th>
+<th>Total Marks</th>
+<th>Percentage</th>
+<th>Grade</th>
+<th>Status</th>
+<th class="no-print">Action</th>
+</tr>
+</thead>
+<tbody id="allStudentsBody"></tbody>
+</table>
+</div>
+</section>
+</main>
+<footer class="footer no-print">
+<p>&copy; 2026 EduResult Portal &bull; Academic Examination System</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

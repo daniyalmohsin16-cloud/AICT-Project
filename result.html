@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Result | EduResult Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="no-print">
+    <nav class="navbar">
+      <div class="logo">EduResult Portal</div>
+      <ul class="nav-links">
+        <li><a href="index.html">About Me</a></li>
+        <li><a href="result.html" class="active">Check Result</a></li>
+        <li><a href="students.html">All Students</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card search-section no-print">
+      <h2>Search Student Result</h2>
+      <p>Enter a Roll Number or Name (Sample Roll Nos: <strong>101</strong>, <strong>102</strong>, <strong>103</strong>, <strong>104</strong>):</p>
+      <form id="searchForm" class="search-form" onsubmit="handleSearch(event)">
+        <input type="text" id="rollInput" placeholder="Enter Roll No (e.g., 101)" required />
+        <button type="submit" class="btn">Get Result</button>
+      </form>
+      <p id="errorMsg" class="error-msg" role="alert"></p>
+    </section>
+
+    <section id="resultSheet" class="card result-sheet">
+      <div class="sheet-header">
+        <div>
+          <h2>Official Statement of Marks</h2>
+          <p>Annual Examination 2026</p>
+        </div>
+        <button type="button" onclick="printResult()" class="btn no-print">Print Result</button>
+      </div>
+
+      <div class="student-meta">
+        <p><strong>Student Name:</strong> <span id="resName">-</span></p>
+        <p><strong>Roll Number:</strong> <span id="resRoll">-</span></p>
+        <p><strong>Class / Section:</strong> <span id="resClass">-</span></p>
+        <p><strong>Status:</strong> <span id="resStatus" class="badge">-</span></p>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Max Marks</th>
+              <th>Obtained Marks</th>
+              <th>Grade</th>
+              <th>Subject Status</th>
+            </tr>
+          </thead>
+          <tbody id="marksTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <th id="totalMax">500</th>
+              <th id="totalObtained">0</th>
+              <th id="overallGrade">-</th>
+              <th id="overallStatusCell">-</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="summary-bar">
+        <span><strong>Percentage:</strong> <span id="resPercentage">0%</span></span>
+        <span><strong>Remarks:</strong> <span id="resRemarks">-</span></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <p>&copy; 2026 EduResult Portal &bull; Academic Examination System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
